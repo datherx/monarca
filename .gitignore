@@ -1,0 +1,11 @@
+# Archivos temporales y salidas locales
+*.log
+*.tmp
+*.swp
+.DS_Store
+
+# Capturas y artefactos de pruebas (no forman parte de la obra)
+/capturas/
+/pruebas/salida/
+__pycache__/
+*.pyc

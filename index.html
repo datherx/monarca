@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#07090D">
+  <meta name="description" content="MONARCA — El último horizonte. Una experiencia audiovisual interactiva original de DatherX: acompaña a una mariposa monarca en su vuelo nocturno hacia el santuario de los oyameles.">
+  <title>MONARCA — El último horizonte</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icono.svg">
+  <link rel="stylesheet" href="css/monarca.css">
+</head>
+<body>
+  <div id="app" class="app" data-modo="cargando">
+    <a class="saltar-enlace" href="#portada-panel">Ir a la presentación</a>
+
+    <main id="escena" class="escena" tabindex="-1" aria-label="Escena de vuelo de la mariposa monarca" aria-describedby="instrucciones-vuelo">
+      <canvas id="lienzo" class="lienzo" width="1280" height="720" aria-hidden="true"></canvas>
+      <p id="instrucciones-vuelo" class="sr-only">Mantén pulsada la pantalla, la barra espaciadora o la flecha arriba para aletear; suelta para planear. Desciende suave sobre una flor de algodoncillo para descansar. Pulsa Escape o P para pausar.</p>
+
+      <div id="hud" class="hud" hidden>
+        <div class="hud-izquierda">
+          <p class="hud-capitulo">Capítulo I <span aria-hidden="true">·</span> El despertar</p>
+          <div id="barra-progreso" class="hud-progreso" role="progressbar" aria-label="Avance del vuelo hacia el santuario" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="barra-progreso-relleno" class="hud-progreso-relleno"></span>
+          </div>
+        </div>
+        <button id="btn-pausa" class="boton-hud" type="button" aria-label="Pausar el vuelo" aria-keyshortcuts="Escape P">
+          <span class="icono-pausa" aria-hidden="true"><i></i><i></i></span>
+          <span>Pausa</span>
+        </button>
+      </div>
+
+      <div id="capa-capitulo" class="capa-capitulo" aria-hidden="true">
+        <p class="capa-capitulo-kicker">Capítulo I</p>
+        <p class="capa-capitulo-titulo">El despertar</p>
+        <p class="capa-capitulo-linea">El último horizonte</p>
+      </div>
+
+      <div id="capa-llegada" class="capa-llegada" aria-hidden="true">
+        <div class="marco-cine marco-cine-superior"></div>
+        <div class="marco-cine marco-cine-inferior"></div>
+        <div id="llegada-titulo" class="llegada-titulo">
+          <p class="llegada-kicker">Capítulo I <span aria-hidden="true">·</span> El despertar</p>
+          <p class="llegada-principal">El último horizonte</p>
+          <p class="llegada-linea">Has llegado al santuario de los oyameles</p>
+        </div>
+      </div>
+
+      <div id="pista-vuelo" class="pista-vuelo" aria-hidden="true" hidden>
+        <span class="pista-escritorio">Mantén pulsado para aletear <span aria-hidden="true">·</span> Suelta para planear</span>
+        <span class="pista-tactil">Mantén pulsado para aletear <span aria-hidden="true">·</span> Suelta para planear</span>
+      </div>
+      <p id="aviso-vuelo" class="aviso-vuelo" aria-hidden="true"></p>
+    </main>
+
+    <div id="cortina" class="cortina" aria-hidden="true"></div>
+
+    <!-- Portada editorial -->
+    <section id="portada" class="capa-portada" aria-labelledby="portada-titulo">
+      <div id="portada-panel" class="portada-panel" tabindex="-1">
+        <header class="portada-marca">
+          <svg class="portada-marca-icono" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <g stroke="#0B0B0C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M24 26 C20 18 13 9 6 7 C4 13 7 21 13 26 C16 28 20 29 24 28 Z" fill="#D9922E"/>
+              <path d="M24 26 C28 18 35 9 42 7 C44 13 41 21 35 26 C32 28 28 29 24 28 Z" fill="#C9A227"/>
+              <path d="M24 28 C19 31 13 35 10 41 C15 43 21 40 24 34 Z" fill="#E6B450"/>
+              <path d="M24 28 C29 31 35 35 38 41 C33 43 27 40 24 34 Z" fill="#D9922E"/>
+            </g>
+            <g fill="none" stroke="#2A1608" stroke-width="1" stroke-linecap="round" opacity="0.8">
+              <path d="M22.4 25.4 C19.6 21.6 15.8 16.2 11 12.8"/>
+              <path d="M25.6 25.4 C28.4 21.6 32.2 16.2 37 12.8"/>
+            </g>
+            <g fill="#F4E9D2">
+              <circle cx="11.6" cy="12.2" r="0.85"/><circle cx="14.2" cy="16.4" r="0.85"/>
+              <circle cx="36.4" cy="12.2" r="0.85"/><circle cx="33.8" cy="16.4" r="0.85"/>
+            </g>
+            <path d="M24 21 L24 38" stroke="#F2F0EB" stroke-width="2.7" stroke-linecap="round"/>
+            <circle cx="24" cy="19" r="2.4" fill="#F2F0EB"/>
+            <path d="M23 17 C21 13 19 11 17 10 M25 17 C27 13 29 11 31 10" fill="none" stroke="#F2F0EB" stroke-width="1.25" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <p class="portada-marca-nombre">DATHERX</p>
+            <p class="portada-marca-lema">Experiencia original</p>
+          </div>
+        </header>
+
+        <div class="portada-encabezado">
+          <p class="portada-kicker">Capítulo I <span aria-hidden="true">·</span> Una travesía contemplativa</p>
+          <h1 id="portada-titulo" class="portada-titulo">MONARCA</h1>
+          <p class="portada-subtitulo">El último horizonte</p>
+        </div>
+
+        <p class="portada-intro">Una noche. Una generación. Un horizonte que aún no conoce.</p>
+        <p class="portada-descripcion">Acompaña a una mariposa monarca en su viaje hacia los bosques de oyameles. Mantén pulsado para aletear; suelta para planear.</p>
+
+        <p id="portada-estado" class="portada-estado" hidden></p>
+
+        <nav class="portada-acciones" aria-label="Acciones de la portada">
+          <button id="btn-comenzar" class="boton boton-primario boton-comenzar" type="button">Comenzar</button>
+          <div class="portada-acciones-secundarias">
+            <button id="btn-jardin" class="boton boton-secundario" type="button" aria-describedby="portada-jardin-resumen">
+              <span>Jardín</span>
+              <span id="portada-jardin-conteo" class="boton-conteo" aria-hidden="true">0 / 23</span>
+            </button>
+            <button id="btn-diario" class="boton boton-secundario" type="button" disabled aria-describedby="diario-candado">Diario de campo</button>
+            <button id="btn-ajustes" class="boton boton-secundario" type="button">Ajustes</button>
+            <button id="btn-creditos" class="boton boton-secundario" type="button">Créditos</button>
+          </div>
+          <p id="portada-jardin-resumen" class="sr-only">Consulta las flores de algodoncillo que has iluminado en tu jardín.</p>
+          <p id="diario-candado" class="portada-candado">El diario de campo se abre al completar el Capítulo I.</p>
+        </nav>
+
+        <footer class="portada-pie">
+          <p class="portada-firma">A DATHERX ORIGINAL EXPERIENCE</p>
+          <p class="portada-meta">Obra original <span aria-hidden="true">·</span> GPL-3.0-or-later <span aria-hidden="true">·</span> Sin conexión, sin anuncios, sin compras</p>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Pantalla final tras la llegada -->
+    <section id="final" class="capa-final" aria-labelledby="final-titulo" tabindex="-1" hidden>
+      <div class="final-panel">
+        <p class="final-kicker">Capítulo I completado</p>
+        <h2 id="final-titulo" class="final-titulo">El último horizonte</h2>
+        <p class="final-texto">Has cruzado la noche y llegado al santuario. Entre los oyameles, miles de monarcas descansan antes de emprender el regreso.</p>
+        <p id="final-flores" class="final-flores"></p>
+        <div class="final-acciones">
+          <button id="btn-final-volver" class="boton boton-primario" type="button">Volver a volar</button>
+          <div class="final-acciones-secundarias">
+            <button id="btn-final-jardin" class="boton boton-secundario" type="button">Jardín</button>
+            <button id="btn-final-diario" class="boton boton-secundario" type="button">Diario de campo</button>
+            <button id="btn-final-portada" class="boton boton-secundario" type="button">Portada</button>
+          </div>
+        </div>
+        <p class="portada-firma final-firma">A DATHERX ORIGINAL EXPERIENCE</p>
+      </div>
+    </section>
+
+    <!-- Modal: Pausa -->
+    <div id="modal-pausa" class="modal" data-modal="pausa" hidden>
+      <div class="modal-fondo" data-cerrar-fondo></div>
+      <div class="modal-panel modal-panel-angosto" role="dialog" aria-modal="true" aria-labelledby="pausa-titulo" aria-describedby="pausa-texto" tabindex="-1">
+        <header class="modal-cabecera">
+          <p class="modal-kicker">Un momento para respirar</p>
+          <h2 id="pausa-titulo" class="modal-titulo">Pausa</h2>
+          <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Reanudar el vuelo y cerrar la pausa">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <p id="pausa-texto" class="modal-texto">El vuelo te espera donde lo dejaste. No hay prisa.</p>
+        <div class="modal-acciones">
+          <button id="btn-continuar" class="boton boton-primario" type="button" data-cerrar-modal>Continuar el vuelo</button>
+          <button id="btn-pausa-ajustes" class="boton boton-secundario" type="button">Ajustes</button>
+          <button id="btn-pausa-reiniciar" class="boton boton-secundario" type="button">Reiniciar el vuelo</button>
+          <button id="btn-pausa-portada" class="boton boton-secundario" type="button">Volver a la portada</button>
+        </div>
+        <p class="modal-nota">Reiniciar el vuelo no borra tu jardín ni tu progreso.</p>
+      </div>
+    </div>
+
+    <!-- Modal: Jardín -->
+    <div id="modal-jardin" class="modal" data-modal="jardin" hidden>
+      <div class="modal-fondo" data-cerrar-fondo></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="jardin-titulo" aria-describedby="jardin-texto" tabindex="-1">
+        <header class="modal-cabecera">
+          <p class="modal-kicker">Jardín de algodoncillo</p>
+          <h2 id="jardin-titulo" class="modal-titulo">Flores que has iluminado</h2>
+          <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Cerrar el jardín">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <p id="jardin-texto" class="modal-texto">Cada flor de algodoncillo donde descansas queda encendida en tu jardín. Es tu memoria del viaje y se conserva solo en este dispositivo.</p>
+        <p id="jardin-resumen" class="jardin-resumen" aria-live="polite"></p>
+        <ul id="jardin-grilla" class="jardin-grilla" aria-label="Flores de algodoncillo del Capítulo I"></ul>
+        <p class="modal-nota">El jardín se ampliará en capítulos futuros. Por ahora reúne las 23 flores del Capítulo I.</p>
+        <div class="modal-pie">
+          <button class="boton boton-secundario" type="button" data-cerrar-modal>Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Diario de campo -->
+    <div id="modal-diario" class="modal" data-modal="diario" hidden>
+      <div class="modal-fondo" data-cerrar-fondo></div>
+      <div class="modal-panel modal-panel-diario" role="dialog" aria-modal="true" aria-labelledby="diario-titulo" tabindex="-1">
+        <header class="modal-cabecera">
+          <p class="modal-kicker">Diario de campo <span aria-hidden="true">·</span> Capítulo I</p>
+          <h2 id="diario-titulo" class="modal-titulo">La generación que cruza el continente</h2>
+          <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Cerrar el diario de campo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <p class="modal-texto">Lo que acabas de acompañar ocurre cada otoño. Estas notas reúnen lo que sabemos sobre la migración de la monarca del este de Norteamérica.</p>
+        <div class="diario-cuerpo">
+          <article class="diario-entrada">
+            <h3>Un viaje de miles de kilómetros</h3>
+            <p>Las monarcas del este de Norteamérica vuelan desde el sur de Canadá y el noreste de Estados Unidos hasta los bosques de oyamel del centro de México. El Servicio Forestal de Estados Unidos (USFS) describe migraciones de hasta unas 3,000 millas —cerca de 4,800 kilómetros—; WWF México estima unos 4,500 kilómetros. Ninguna otra mariposa conocida realiza un viaje de ida y vuelta semejante.</p>
+          </article>
+          <article class="diario-entrada">
+            <h3>Los santuarios de altura</h3>
+            <p>Al llegar, se concentran en bosques de oyamel (<em>Abies religiosa</em>) situados aproximadamente entre 2,400 y 3,600 metros de altitud, en 11 a 12 zonas montañosas de Michoacán y el Estado de México. La Comisión Nacional de Áreas Naturales Protegidas (CONANP) documenta su llegada a los santuarios a finales de octubre y principios de noviembre, y su partida en la tercera semana de marzo.</p>
+          </article>
+          <article class="diario-entrada">
+            <h3>Una vida en suspenso</h3>
+            <p>La generación migratoria es distinta a las anteriores: nace en otoño, entra en diapausa reproductiva —su desarrollo sexual queda en pausa— y no se reproduce durante el viaje de ida. El Servicio de Pesca y Vida Silvestre de Estados Unidos (USFWS) señala que estas mariposas pueden vivir hasta ocho o nueve meses, mucho más que una generación de verano.</p>
+          </article>
+          <article class="diario-entrada">
+            <h3>El regreso, en relevos</h3>
+            <p>El viaje de vuelta no lo completa la misma mariposa. En la primavera, las monarcas abandonan los santuarios, se aparean y avanzan hacia el norte poniendo huevos en algodoncillo del centro y sureste de Estados Unidos. Son varias generaciones —entre tres y cuatro, según la USFS— las que continúan el regreso hasta Canadá. La migración es un relevo que dura un año completo.</p>
+          </article>
+          <article class="diario-entrada">
+            <h3>Volar con el aire</h3>
+            <p>Para recorrer distancias tan largas, las monarcas aprovechan corrientes de aire favorables y corrientes térmicas: masas de aire que ascienden al calentarse sobre el suelo. Planean sobre ellas para ganar altura sin gastar energía y después se deslizan hacia la siguiente. En esta obra, mantener pulsado es aletear; soltar es confiar en el aire.</p>
+          </article>
+          <article class="diario-entrada">
+            <h3>Por qué importa el algodoncillo</h3>
+            <p>El algodoncillo (<em>Asclepias</em>) es la planta donde las monarcas ponen sus huevos y de la que se alimentan las orugas; sus flores también dan néctar a los adultos. La pérdida de esta planta por herbicidas y cambios de uso del suelo, junto con los efectos del clima en sus sitios de hibernación, son amenazas señaladas por WWF México y USFWS. Cuidar los bosques y los algodonales del camino es cuidar el viaje completo.</p>
+          </article>
+        </div>
+        <div class="diario-fuentes">
+          <h3>Fuentes consultadas</h3>
+          <p>Comisión Nacional de Áreas Naturales Protegidas (CONANP), Reserva de la Biosfera Mariposa Monarca, <em>ciclo anual</em> y <em>migración</em>; Servicio Forestal de Estados Unidos (USFS), <em>Monarch Butterfly Migration</em> y <em>Monarch Butterfly Biology</em>; Servicio de Pesca y Vida Silvestre de Estados Unidos (USFWS), <em>La fenomenal migración de la monarca</em> y <em>Monarch butterfly</em>; WWF México, <em>Conservación de la mariposa monarca</em>; Secretaría de Medio Ambiente y Recursos Naturales (SEMARNAT), <em>Acerca de los santuarios de la mariposa monarca</em>.</p>
+          <p class="diario-nota">Las referencias completas están en la documentación de la obra, fuera de esta aplicación. Este diario se lee sin conexión y no contiene enlaces externos.</p>
+        </div>
+        <div class="modal-pie">
+          <button class="boton boton-secundario" type="button" data-cerrar-modal>Cerrar el diario</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Ajustes -->
+    <div id="modal-ajustes" class="modal" data-modal="ajustes" hidden>
+      <div class="modal-fondo" data-cerrar-fondo></div>
+      <div class="modal-panel modal-panel-ajustes" role="dialog" aria-modal="true" aria-labelledby="ajustes-titulo" tabindex="-1">
+        <header class="modal-cabecera">
+          <p class="modal-kicker">A tu ritmo</p>
+          <h2 id="ajustes-titulo" class="modal-titulo">Ajustes</h2>
+          <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Cerrar los ajustes">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+
+        <div class="ajustes-cuerpo">
+          <fieldset class="grupo-ajustes">
+            <legend class="grupo-titulo">Sonido</legend>
+            <label class="interruptor" for="ajuste-sonido">
+              <input id="ajuste-sonido" type="checkbox" role="switch" aria-describedby="ajuste-sonido-nota">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span class="interruptor-texto"><strong>Ambiente sonoro</strong><span id="ajuste-sonido-nota">Viento, pad nocturno y campanas de flor, sintetizados en tu dispositivo.</span></span>
+            </label>
+            <p id="ajustes-audio-nota" class="campo-nota campo-nota-aviso" hidden>El sonido no está disponible en este visor. La experiencia funciona completa en silencio.</p>
+            <div class="campo campo-volumen">
+              <label for="ajuste-volumen" class="campo-etiqueta">Volumen</label>
+              <div class="campo-rango">
+                <input id="ajuste-volumen" type="range" min="0" max="100" step="5" value="60" aria-describedby="ajuste-volumen-valor">
+                <output id="ajuste-volumen-valor" for="ajuste-volumen">60 %</output>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo-ajustes">
+            <legend class="grupo-titulo">Movimiento</legend>
+            <div class="campo">
+              <p class="campo-etiqueta" id="etiqueta-movimiento">Movimiento reducido</p>
+              <div class="opciones-segmentadas" role="radiogroup" aria-labelledby="etiqueta-movimiento" aria-describedby="movimiento-nota">
+                <label class="segmento">
+                  <input type="radio" name="reducir-movimiento" value="auto" checked>
+                  <span>Según tu sistema</span>
+                </label>
+                <label class="segmento">
+                  <input type="radio" name="reducir-movimiento" value="si">
+                  <span>Siempre</span>
+                </label>
+                <label class="segmento">
+                  <input type="radio" name="reducir-movimiento" value="no">
+                  <span>Nunca</span>
+                </label>
+              </div>
+              <p id="movimiento-nota" class="campo-nota">Atenúa la cámara, las partículas y los fundidos, y acorta la llegada. También puedes activarlo desde tu sistema operativo.</p>
+            </div>
+            <label class="interruptor" for="ajuste-alternado">
+              <input id="ajuste-alternado" type="checkbox" role="switch" aria-describedby="ajuste-alternado-nota">
+              <span class="interruptor-pista" aria-hidden="true"></span>
+              <span class="interruptor-texto"><strong>Aleteo alternado</strong><span id="ajuste-alternado-nota">Un toque o pulsación activa o desactiva el aleteo, en lugar de mantener pulsado. Útil para sesiones largas.</span></span>
+            </label>
+          </fieldset>
+
+          <section class="grupo-ajustes" aria-labelledby="grupo-datos-titulo">
+            <h3 id="grupo-datos-titulo" class="grupo-titulo">Tu progreso</h3>
+            <p class="campo-nota">Tu avance, tu jardín y tus ajustes se guardan solo en este dispositivo. No hay cuentas, anuncios, compras, telemetría ni conexión de red.</p>
+            <p id="ajustes-almacen-nota" class="campo-nota campo-nota-aviso" hidden></p>
+
+            <div class="datos-acciones">
+              <button id="btn-exportar" class="boton boton-secundario" type="button">Exportar progreso</button>
+              <button id="btn-importar-archivo" class="boton boton-secundario" type="button">Importar archivo…</button>
+              <input id="ajuste-archivo" class="sr-only" type="file" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+            </div>
+
+            <div class="campo" id="campo-exportado" hidden>
+              <label for="ajustes-exportado" class="campo-etiqueta">Copia exportada</label>
+              <textarea id="ajustes-exportado" class="area-datos" rows="4" readonly spellcheck="false" aria-describedby="ajustes-exportado-nota"></textarea>
+              <p id="ajustes-exportado-nota" class="campo-nota">Se descargó el archivo <code>monarca-progreso.json</code> si tu navegador lo permitió. También puedes seleccionar y copiar este texto como respaldo.</p>
+            </div>
+
+            <div class="campo">
+              <label for="ajustes-importar-texto" class="campo-etiqueta">¿Tienes una copia guardada? Pégala aquí</label>
+              <textarea id="ajustes-importar-texto" class="area-datos" rows="4" placeholder="Pega el contenido de monarca-progreso.json" spellcheck="false"></textarea>
+              <div class="datos-acciones">
+                <button id="btn-importar-texto" class="boton boton-secundario" type="button">Importar copia</button>
+              </div>
+              <p id="ajustes-mensaje" class="campo-mensaje" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="zona-peligro">
+              <button id="btn-borrar" class="boton boton-peligro" type="button" aria-describedby="borrar-nota">Borrar progreso</button>
+              <p id="borrar-nota" class="campo-nota">Borra el capítulo completado, el jardín y el diario leído. Tus ajustes se conservan.</p>
+              <div id="borrar-confirmacion" class="confirmacion" hidden>
+                <p>¿Seguro que quieres borrar todo tu progreso? Esta acción no se puede deshacer.</p>
+                <div class="confirmacion-acciones">
+                  <button id="btn-borrar-confirmar" class="boton boton-peligro-solido" type="button">Sí, borrar todo</button>
+                  <button id="btn-borrar-cancelar" class="boton boton-secundario" type="button">Cancelar</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="modal-pie">
+          <button id="btn-ajustes-cerrar" class="boton boton-primario" type="button" data-cerrar-modal>Listo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Créditos -->
+    <div id="modal-creditos" class="modal" data-modal="creditos" hidden>
+      <div class="modal-fondo" data-cerrar-fondo></div>
+      <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="creditos-titulo" tabindex="-1">
+        <header class="modal-cabecera">
+          <p class="modal-kicker">A DATHERX ORIGINAL EXPERIENCE</p>
+          <h2 id="creditos-titulo" class="modal-titulo">MONARCA — El último horizonte</h2>
+          <button class="boton-cerrar" type="button" data-cerrar-modal aria-label="Cerrar los créditos">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </header>
+        <div class="creditos-cuerpo">
+          <p><strong>Una obra original de DatherX.</strong> Concepto, dirección artística, narrativa, arte vectorial procedural, sonido sintetizado y programación: DatherX.</p>
+          <h3>Tipografías</h3>
+          <p>Space Grotesk, de Florian Karsten, e Inter, de Rasmus Andersson y The Inter Project Authors. Ambas se distribuyen bajo la SIL Open Font License 1.1; los textos de licencia acompañan a las fuentes en <code>assets/fuentes/</code>.</p>
+          <h3>Licencia</h3>
+          <p>El código, el arte y el audio originales de esta obra se publican bajo la GNU General Public License, versión 3 o posterior (GPL-3.0-or-later). Consulta el archivo <code>LICENSE</code>.</p>
+          <h3>Privacidad</h3>
+          <p>MONARCA funciona sin conexión. No tiene cuentas, anuncios, compras, telemetría, rastreadores ni peticiones de red. Tu progreso se guarda solo en este dispositivo y puedes exportarlo o borrarlo cuando quieras.</p>
+          <h3>Datos del diario de campo</h3>
+          <p>Las notas sobre la migración se basan en información pública de CONANP, USFS, USFWS, WWF México y SEMARNAT. Las fuentes completas están en la documentación de la obra.</p>
+          <p class="creditos-cierre">Hecha para contemplarse sin prisa.</p>
+        </div>
+        <div class="modal-pie">
+          <button class="boton boton-secundario" type="button" data-cerrar-modal>Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="anuncio" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <noscript>
+    <div class="sin-js">
+      <h1>MONARCA — El último horizonte</h1>
+      <p>Esta experiencia interactiva necesita JavaScript para dibujar el vuelo y responder a tus manos. Actívalo en tu navegador y vuelve a abrir la obra. No se requiere conexión de red.</p>
+    </div>
+  </noscript>
+
+  <script src="js/nucleo.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/almacenamiento.js"></script>
+  <script src="js/mundo.js"></script>
+  <script src="js/fisica.js"></script>
+  <script src="js/particulas.js"></script>
+  <script src="js/mariposa.js"></script>
+  <script src="js/escenario.js"></script>
+  <script src="js/santuario.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/interfaz.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>
