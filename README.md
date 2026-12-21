@@ -4,7 +4,7 @@
 
 Experiencia audiovisual interactiva original de DatherX: acompaña a una mariposa monarca en su vuelo nocturno hacia el santuario de los oyameles. Es una obra 100 % offline, sin anuncios, sin compras, sin cuentas y sin telemetría.
 
-**Estado (20-dic-2026):** vertical slice del **Capítulo I — El despertar** jugable en el navegador (escritorio y pantalla angosta), **aprobada por el usuario** tras probarla en Firefox de escritorio. **52 pruebas Node** y **11 pruebas reales de navegador** en verde, más auditoría estática de privacidad, accesibilidad y licencias. Documentación completa. Repositorio público en GitHub: [`datherx/monarca`](https://github.com/datherx/monarca) (rama `main`). Siguen pendientes de decisión/gates: publicar una versión web jugable (Pages), los capítulos II–IV, el empaquetado Android/Play Store y la integración opcional en DatherX OS 0.5, que son productos separados.
+**Estado (20-dic-2026):** vertical slice del **Capítulo I — El despertar** jugable en el navegador (escritorio y pantalla angosta), **aprobada por el usuario** tras probarla en Firefox de escritorio. **52 pruebas Node** y **11 pruebas reales de navegador** en verde, más auditoría estática de privacidad, accesibilidad y licencias. Documentación completa. Repositorio público en GitHub: [`datherx/monarca`](https://github.com/datherx/monarca) (rama `main`) y versión web jugable en **[https://datherx.github.io/monarca/](https://datherx.github.io/monarca/)** (GitHub Pages). Siguen pendientes de decisión/gates: los capítulos II–IV, el empaquetado Android/Play Store y la integración opcional en DatherX OS 0.5, que son productos separados.
 
 ## Cómo abrir
 
