@@ -40,14 +40,25 @@ test('estática: documento HTML en español, accesible y sin scripts inline', ()
   assert.doesNotMatch(html, /\starget\s*=\s*"_blank"/i);
 });
 
-test('estática: todos los recursos del HTML son locales y existen', () => {
-  const refs = [...html.matchAll(/\b(?:src|href)\s*=\s*"([^"]+)"/g)].map(m => m[1]);
+test('estática: recursos locales existen y solo se enlaza al ecosistema DatherX', () => {
+  // Los únicos enlaces externos permitidos son los tres sitios del ecosistema.
+  // Son <a href> que el navegador no pide hasta que la persona los activa.
+  const ecosistema = [
+    'https://datherx.github.io/',
+    'https://datherx.github.io/datherx/',
+    'https://datherx.github.io/datherx/academy/'
+  ];
+  const refs = [...html.matchAll(/\b(src|href)\s*=\s*"([^"]+)"/g)].map(m => ({ attr: m[1], ref: m[2] }));
   assert.ok(refs.length > 0);
-  for (const ref of refs) {
+  for (const { attr, ref } of refs) {
     if (ref.startsWith('#')) continue;
+    if (attr === 'href' && ecosistema.includes(ref)) continue;
     assert.doesNotMatch(ref, /^(?:[a-z]+:)?\/\//i, `recurso externo no permitido: ${ref}`);
     const destino = path.join(RAIZ, ref);
     assert.ok(fs.existsSync(destino), `recurso inexistente: ${ref}`);
+  }
+  for (const url of ecosistema) {
+    assert.ok(refs.some(r => r.attr === 'href' && r.ref === url), `falta enlace del ecosistema: ${url}`);
   }
   const scripts = [...html.matchAll(/<script\s+src="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(scripts, [
