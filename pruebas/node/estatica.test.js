@@ -53,6 +53,7 @@ test('estática: recursos locales existen y solo se enlaza al ecosistema DatherX
   for (const { attr, ref } of refs) {
     if (ref.startsWith('#')) continue;
     if (attr === 'href' && ecosistema.includes(ref)) continue;
+    if (attr === 'href' && ref === 'https://datherx.github.io/monarca/' && html.includes('<link rel="canonical" href="' + ref + '">')) continue;
     assert.doesNotMatch(ref, /^(?:[a-z]+:)?\/\//i, `recurso externo no permitido: ${ref}`);
     const destino = path.join(RAIZ, ref);
     assert.ok(fs.existsSync(destino), `recurso inexistente: ${ref}`);
@@ -153,11 +154,12 @@ test('estática: licencia GPL y fuentes OFL presentes y válidas', () => {
   assert.match(oflInter, /Copyright 2020 The Inter Project Authors/);
   assert.match(oflSpace, /SIL OPEN FONT LICENSE Version 1\.1/);
   assert.match(oflSpace, /Copyright 2020 The Space Grotesk Project Authors/);
-  for (const ttf of listar('assets/fuentes', f => f.endsWith('.ttf'))) {
-    const buf = fs.readFileSync(path.join(RAIZ, ttf));
-    assert.ok(buf.length > 40000, `${ttf} demasiado pequeño`);
-    const magic = buf.readUInt32BE(0);
-    assert.ok(magic === 0x00010000 || magic === 0x4F54544F || magic === 0x74727565, `${ttf} no es TrueType/OpenType`);
+  const fuentes = listar('assets/fuentes', f => f.endsWith('.woff2'));
+  assert.equal(fuentes.length, 6, 'deben estar las 6 fuentes WOFF2');
+  for (const woff of fuentes) {
+    const buf = fs.readFileSync(path.join(RAIZ, woff));
+    assert.ok(buf.length > 20000, `${woff} demasiado pequeño`);
+    assert.equal(buf.subarray(0, 4).toString('latin1'), 'wOF2', `${woff} no es WOFF2`);
   }
   assert.ok(fs.existsSync(path.join(RAIZ, 'assets/icono.svg')));
 });

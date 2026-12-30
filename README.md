@@ -66,7 +66,7 @@ monarca/
 │   └── juego.js            bucle, estados, guardado y ganchos de prueba
 ├── assets/
 │   ├── icono.svg
-│   └── fuentes/            6 TTF + OFL-Inter.txt + OFL-SpaceGrotesk.txt
+│   └── fuentes/            6 WOFF2 + OFL-Inter.txt + OFL-SpaceGrotesk.txt
 ├── pruebas/
 │   ├── apoyo/cargar.js     cargador de módulos para Node
 │   ├── node/               7 archivos de pruebas (52 pruebas)

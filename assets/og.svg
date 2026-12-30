@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="noche" cx="72%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#1B2A4A"/>
+      <stop offset=".55" stop-color="#0D1424"/>
+      <stop offset="1" stop-color="#07090D"/>
+    </radialGradient>
+    <radialGradient id="luna" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4E9D2" stop-opacity=".9"/>
+      <stop offset=".55" stop-color="#E6B450" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#E6B450" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titulo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4E9D2"/>
+      <stop offset=".6" stop-color="#E6B450"/>
+      <stop offset="1" stop-color="#C9A227"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#noche)"/>
+  <circle cx="920" cy="170" r="150" fill="url(#luna)"/>
+  <circle cx="920" cy="170" r="46" fill="#F4E9D2" opacity=".92"/>
+  <g fill="#F4E9D2" opacity=".55">
+    <circle cx="140" cy="120" r="1.4"/><circle cx="300" cy="80" r="1.1"/><circle cx="480" cy="150" r="1.6"/>
+    <circle cx="640" cy="70" r="1.2"/><circle cx="780" cy="230" r="1.1"/><circle cx="1080" cy="110" r="1.5"/>
+    <circle cx="1110" cy="300" r="1.1"/><circle cx="560" cy="260" r="1.2"/><circle cx="220" cy="250" r="1.0"/>
+  </g>
+  <g fill="#07090D" opacity=".92">
+    <path d="M0 540 Q140 470 280 520 T560 500 T840 535 T1200 490 L1200 630 L0 630 Z"/>
+  </g>
+  <g transform="translate(850 410) rotate(-12)">
+    <g fill="#D9922E"><path d="M0 0 C-26 -46 -78 -98 -126 -112 C-136 -74 -112 -24 -70 4 C-48 20 -22 26 0 20 Z"/></g>
+    <g fill="#C9A227"><path d="M0 0 C26 -46 78 -98 126 -112 C136 -74 112 -24 70 4 C48 20 22 26 0 20 Z"/></g>
+    <g fill="#E6B450"><path d="M0 20 C-34 40 -70 72 -88 112 C-54 122 -22 100 0 62 Z"/></g>
+    <g fill="#D9922E"><path d="M0 20 C34 40 70 72 88 112 C54 122 22 100 0 62 Z"/></g>
+    <g fill="none" stroke="#2A1608" stroke-width="3" opacity=".75">
+      <path d="M-14 -8 C-38 -40 -66 -78 -100 -98"/><path d="M14 -8 C38 -40 66 -78 100 -98"/>
+    </g>
+    <ellipse cx="0" cy="22" rx="8" ry="36" fill="#F2F0EB"/>
+    <circle cx="0" cy="-10" r="9" fill="#F2F0EB"/>
+    <path d="M-4 -19 C-14 -40 -24 -54 -34 -60 M4 -19 C14 -40 24 -54 34 -60" fill="none" stroke="#F2F0EB" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="72" y="112" font-family="Space Grotesk" font-size="30" font-weight="500" letter-spacing="6" fill="#E6B450">DATHERX</text>
+  <text x="72" y="176" font-family="Space Grotesk" font-size="14" font-weight="600" letter-spacing="4" fill="#9AA4BF">UNA EXPERIENCIA AUDIOVISUAL INTERACTIVA</text>
+  <text x="72" y="330" font-family="Space Grotesk" font-size="112" font-weight="700" letter-spacing="-4" fill="url(#titulo)">MONARCA</text>
+  <text x="74" y="400" font-family="Space Grotesk" font-size="36" font-weight="300" fill="#F4E9D2">El último horizonte</text>
+  <text x="74" y="506" font-family="Inter" font-size="18" fill="#B8C0D4">Capítulo I · El despertar · Hecho en México</text>
+  <text x="74" y="582" font-family="Inter" font-size="16" fill="#8E99B5">datherx.github.io/monarca</text>
+  <text x="1128" y="582" text-anchor="end" font-family="Inter" font-size="15" fill="#8E99B5">GPL-3.0-or-later · Original de DatherX</text>
+</svg>

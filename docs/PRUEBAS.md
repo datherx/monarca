@@ -20,7 +20,7 @@ Archivos en `pruebas/node/`:
 - `fisica.test.js` — estado inicial posado en F1, despegue con inmunidad, planeo con gravedad limitada, aleteo sostenido con techo y velocidad máxima, entrada/salida de térmica con eventos, posado en flor y en suelo solo al descender, llegada al cruzar la longitud, pasos inválidos que no alteran el estado, `simular` equivalente a pasos manuales.
 - `particulas.test.js` — pool fijo de 220, configuración normal/reducida/densidad, límites y estabilidad tras 300 pasos, estallidos que nunca exceden la capacidad, caducidad de destellos y reinicio de ambiente.
 - `audio.test.js` — sin `AudioContext` la obra sigue en silencio sin lanzar errores; un `AudioContext` que falla se degrada sin excepción.
-- `estatica.test.js` — HTML `lang="es-MX"`, metadatos, sin scripts inline ni manejadores `on*`; recursos HTML/CSS locales y existentes; JS sin red, rastreo, `eval`, `new Function`, `import()` ni `require()`; `localStorage` solo en `almacenamiento.js`; botones tipados y con nombre accesible; ids únicos; referencias ARIA y `for` existentes; licencia GPL y fuentes OFL/TrueType válidas; contraste de la paleta; sin `package.json` ni `node_modules`.
+- `estatica.test.js` — HTML `lang="es-MX"`, metadatos, sin scripts inline ni manejadores `on*`; recursos HTML/CSS locales y existentes; JS sin red, rastreo, `eval`, `new Function`, `import()` ni `require()`; `localStorage` solo en `almacenamiento.js`; botones tipados y con nombre accesible; ids únicos; referencias ARIA y `for` existentes; licencia GPL y fuentes OFL/WOFF2 válidas; contraste de la paleta; sin `package.json` ni `node_modules`.
 
 La suite usa `node:test` y `assert/strict`. La carga se hace con `pruebas/apoyo/cargar.js` sobre `globalThis`.
 

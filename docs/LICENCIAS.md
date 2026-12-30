@@ -16,10 +16,10 @@ Las fuentes se incluyen localmente en `assets/fuentes/` y se cargan con `@font-f
 
 | Familia | Archivos | Licencia incluida | Copyright |
 |---|---|---|---|
-| Space Grotesk | `SpaceGrotesk-Light.ttf`, `SpaceGrotesk-Regular.ttf`, `SpaceGrotesk-Medium.ttf`, `SpaceGrotesk-Bold.ttf` | `OFL-SpaceGrotesk.txt` | 2020 The Space Grotesk Project Authors |
-| Inter | `Inter-Regular.ttf`, `Inter-SemiBold.ttf` | `OFL-Inter.txt` | 2020 The Inter Project Authors (`https://github.com/rsms/inter`) |
+| Space Grotesk | `SpaceGrotesk-Light.woff2`, `SpaceGrotesk-Regular.woff2`, `SpaceGrotesk-Medium.woff2`, `SpaceGrotesk-Bold.woff2` | `OFL-SpaceGrotesk.txt` | 2020 The Space Grotesk Project Authors |
+| Inter | `Inter-Regular.woff2`, `Inter-SemiBold.woff2` | `OFL-Inter.txt` | 2020 The Inter Project Authors (`https://github.com/rsms/inter`) |
 
-La OFL 1.1 permite usar, estudiar, modificar y redistribuir las fuentes gratuitamente siempre que no se vendan por separado; las obras derivadas de las fuentes no pueden publicarse bajo otra licencia y deben conservar avisos y licencia. Las licencias completas prevalecen sobre este resumen. Los archivos TTF no se venden por separado.
+La OFL 1.1 permite usar, estudiar, modificar y redistribuir las fuentes gratuitamente siempre que no se vendan por separado; las obras derivadas de las fuentes no pueden publicarse bajo otra licencia y deben conservar avisos y licencia. Las licencias completas prevalecen sobre este resumen. Los archivos WOFF2 no se venden por separado.
 
 ## Recursos de terceros
 
