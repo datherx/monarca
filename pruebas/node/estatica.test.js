@@ -46,7 +46,7 @@ test('estática: recursos locales existen y solo se enlaza al ecosistema DatherX
   const ecosistema = [
     'https://datherx.github.io/',
     'https://datherx.github.io/datherx/',
-    'https://datherx.github.io/datherx/academy/'
+    'https://datherx.github.io/datherx/academia/'
   ];
   const refs = [...html.matchAll(/\b(src|href)\s*=\s*"([^"]+)"/g)].map(m => ({ attr: m[1], ref: m[2] }));
   assert.ok(refs.length > 0);
