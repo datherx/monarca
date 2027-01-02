@@ -2,7 +2,7 @@
 
 > **A DATHERX ORIGINAL EXPERIENCE**
 
-Experiencia audiovisual interactiva original de DatherX: acompaña a una mariposa monarca en su vuelo nocturno hacia el santuario de los oyameles. Es una obra 100 % offline, sin anuncios, sin compras, sin cuentas y sin telemetría.
+Experiencia audiovisual interactiva original de DatherX: acompaña a una mariposa monarca en su vuelo nocturno hacia el santuario de los oyameles. Es una obra estática y sin backend, sin anuncios, sin compras, sin cuentas y sin telemetría. La web publicada necesita internet para abrirse; durante la partida no hace peticiones de red y puede jugarse sin conexión con una copia local (descarga el repositorio y abre `index.html`).
 
 **Estado (1-ene-2027):** vertical slice del **Capítulo I — El despertar** jugable en el navegador (escritorio y pantalla angosta), **aprobada por el usuario** tras probarla en Firefox de escritorio, con **página 404 propia** en `404.html` (identidad ónix/ámbar, rutas absolutas `/monarca/`, sin JavaScript y con enlaces al ecosistema). **53 pruebas Node** y **12 pruebas reales de navegador** en verde, más auditoría estática de privacidad, accesibilidad y licencias. Documentación completa. Repositorio público en GitHub: [`datherx/monarca`](https://github.com/datherx/monarca) (rama `main`) y versión web jugable en **[https://datherx.github.io/monarca/](https://datherx.github.io/monarca/)** (GitHub Pages). Siguen pendientes de decisión/gates: los capítulos II–IV, el empaquetado Android/Play Store y la integración opcional en DatherX OS 0.5, que son productos separados.
 
@@ -41,7 +41,7 @@ Abre `index.html` directamente en un navegador moderno (`file://`). No requiere 
 ## Principios de la obra
 
 - **Sin retención manipulativa:** no hay monedas, tiendas, energía artificial, rachas, cajas, anuncios, compras, temporizadores obligatorios ni castigos. Solo el vuelo y el paisaje.
-- **Privacidad:** sin red, sin rastreadores, sin cookies, sin cuentas, sin telemetría, sin `eval` ni recursos externos. La única URL con `http` permitida en el código es el namespace SVG estándar.
+- **Privacidad:** sin peticiones de red durante la partida, sin rastreadores, sin cookies, sin cuentas, sin telemetría, sin `eval` ni recursos externos. La única URL con `http` permitida en el código es el namespace SVG estándar.
 - **Original:** código, arte vectorial, textos y audio son propios, bajo GPL-3.0-or-later. Las fuentes Space Grotesk e Inter están bajo SIL OFL 1.1 con sus licencias incluidas.
 - **Datos locales:** el progreso y los ajustes viven solo en el `localStorage` del navegador (`monarca.estado.v1`) y pueden exportarse, importarse o borrarse desde Ajustes. Si el almacenamiento no está disponible, la obra funciona en modo memoria.
 

@@ -7,7 +7,7 @@ MONARCA — El último horizonte es una experiencia audiovisual interactiva prem
 ## Decisiones aprobadas (20-dic-2026)
 
 - Licencia **GPL-3.0-or-later**; fuentes Space Grotesk e Inter bajo **SIL OFL 1.1**.
-- Gratuita, sin anuncios, sin compras, sin cuentas, sin backend, sin telemetría y **100 % offline**; el APK previsto no llevará permiso `INTERNET`.
+- Gratuita, sin anuncios, sin compras, sin cuentas, sin backend y sin telemetría. La web publicada necesita internet para abrirse, pero no hace peticiones de red durante la partida y puede jugarse sin conexión con una copia local; el APK previsto no llevará permiso `INTERNET`.
 - Paquete Android previsto: `org.datherx.monarca`.
 - Independiente de DatherX Academia: sin quizzes ni enlaces a Academia dentro del vuelo. El diario de campo es opcional y cita fuentes institucionales sin enlaces clicables.
 - Modo silencioso aceptado en el WebKitGTK de DatherX OS 0.5 (compilado sin Web Audio); el audio es opcional y se degrada sin errores.
