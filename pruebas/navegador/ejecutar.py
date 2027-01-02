@@ -17,8 +17,10 @@ import json
 import shutil
 import sys
 import tempfile
+import threading
 import time
 import traceback
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -47,6 +49,9 @@ class Contexto:
 
     def js(self, script, *args):
         return self.c.js(script, *args)
+
+    def js_async(self, script, *args):
+        return self.c.js_async(script, *args)
 
     def sleep(self, segundos):
         time.sleep(segundos)
@@ -735,6 +740,180 @@ def prueba_metricas(ctx):
     ctx.c.ventana(1280, 806)
     ctx.sleep(0.4)
     ctx.igual(ctx.inst()["modo"], "vuelo")
+
+
+# ---------------------------------------------------------------------------
+# Servidor local para la página 404 (GitHub Pages sirve 404.html con HTTP 404)
+# ---------------------------------------------------------------------------
+
+class ManejadorMonarca(SimpleHTTPRequestHandler):
+    """Sirve el repositorio bajo /monarca/ e imita la 404.html de GitHub Pages."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(RAIZ), **kwargs)
+
+    def translate_path(self, path):
+        limpio = path.split("?", 1)[0].split("#", 1)[0]
+        if limpio == "/monarca" or limpio.startswith("/monarca/"):
+            path = limpio[len("/monarca"):] or "/"
+        else:
+            path = limpio
+        return super().translate_path(path)
+
+    def log_message(self, *args):
+        pass
+
+    def send_response(self, code, message=None):
+        super().send_response(code, message)
+        self.server.registro.append((self.command, self.path, code))
+
+    def send_head(self):
+        ruta = self.translate_path(self.path)
+        if not Path(ruta).exists():
+            return self._servir_404()
+        return super().send_head()
+
+    def _servir_404(self):
+        cuerpo = (RAIZ / "404.html").read_bytes()
+        self.send_response(404, "File not found")
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(cuerpo)
+        return None
+
+
+@prueba("404: página propia de MONARCA con recursos locales, enlaces y móvil")
+def prueba_404(ctx):
+    servidor = ThreadingHTTPServer(("127.0.0.1", 0), ManejadorMonarca)
+    servidor.registro = []
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{servidor.server_address[1]}/monarca/"
+    try:
+        ctx.c.ventana(1280, 806)
+        ctx.c.navegar(base + "no-existe-x")
+        ctx.wait_js("document.readyState === 'complete' && document.title === 'Página no encontrada — MONARCA'")
+        info = ctx.js("""
+          return {
+            titulo: document.title,
+            lang: document.documentElement.lang,
+            h1: document.querySelectorAll('h1').length,
+            textoH1: (document.querySelector('h1') || {}).textContent || '',
+            main: !!document.querySelector('main#contenido'),
+            robots: (document.querySelector('meta[name="robots"]') || {}).content || '',
+            icono: (document.querySelector('.error-404-icono') || {}).naturalWidth || 0,
+            imgsOk: Array.from(document.images).length > 0 && Array.from(document.images).every(i => i.complete && i.naturalWidth > 0),
+            desborde: getComputedStyle(document.body).overflowY,
+            fondo: getComputedStyle(document.body).backgroundImage,
+            fuente: getComputedStyle(document.querySelector('h1')).fontFamily,
+            enlaces: Array.from(document.querySelectorAll('.error-404-ecosistema a')).map(a => a.getAttribute('href')),
+            portada: !!document.querySelector('a.boton[href="/monarca/"]'),
+            scrollW: document.documentElement.scrollWidth,
+            innerW: window.innerWidth
+          };
+        """)
+        ctx.igual(info["titulo"], "Página no encontrada — MONARCA")
+        ctx.igual(info["lang"], "es-MX")
+        ctx.igual(info["h1"], 1)
+        ctx.check("no existe" in info["textoH1"].lower(), f"h1 inesperado: {info['textoH1']}")
+        ctx.check(info["main"], "falta main#contenido")
+        ctx.check("noindex" in info["robots"], f"robots inesperado: {info['robots']}")
+        ctx.check(info["icono"] > 0 and info["imgsOk"], "el icono de la 404 no cargó")
+        ctx.igual(info["desborde"], "auto", "la página 404 debe poder desplazarse")
+        ctx.check("radial-gradient" in info["fondo"], "la hoja monarca.css no se aplicó a la 404")
+        ctx.check("Space Grotesk" in info["fuente"], f"fuente inesperada en la 404: {info['fuente']}")
+        ctx.check(info["portada"], "falta el enlace a la portada de MONARCA")
+        ctx.igual(sorted(info["enlaces"]), sorted([
+            "https://datherx.github.io/",
+            "https://datherx.github.io/datherx/",
+            "https://datherx.github.io/datherx/academia/",
+        ]))
+        ctx.check(info["scrollW"] <= info["innerW"] + 1, "desborde horizontal en la 404 de escritorio")
+        ctx.check(
+            any(p.startswith("/monarca/no-existe-x") and c == 404 for _, p, c in servidor.registro),
+            "la ruta inexistente debe responder HTTP 404",
+        )
+        fallos = [r for r in servidor.registro if r[2] >= 400 and "no-existe" not in r[1]]
+        ctx.igual(fallos, [], "recursos con error en la 404")
+        ctx.check(
+            any(p.startswith("/monarca/css/monarca.css") and c == 200 for _, p, c in servidor.registro),
+            "la hoja de estilos local no se solicitó",
+        )
+
+        # Ruta anidada con consulta y ancla: las rutas absolutas /monarca/ siguen resolviendo.
+        servidor.registro.clear()
+        ctx.c.navegar(base + "no/existe/mas?origen=1#detalle")
+        ctx.wait_js("document.readyState === 'complete' && document.title === 'Página no encontrada — MONARCA'")
+        anidada = ctx.js("""
+          return {
+            ruta: location.pathname,
+            query: location.search,
+            hash: location.hash,
+            icono: (document.querySelector('.error-404-icono') || {}).naturalWidth || 0,
+            fondo: getComputedStyle(document.body).backgroundImage,
+            fuente: getComputedStyle(document.querySelector('h1')).fontFamily,
+            scrollW: document.documentElement.scrollWidth,
+            innerW: window.innerWidth
+          };
+        """)
+        ctx.igual(anidada["ruta"], "/monarca/no/existe/mas")
+        ctx.igual(anidada["query"], "?origen=1")
+        ctx.igual(anidada["hash"], "#detalle")
+        ctx.check(anidada["icono"] > 0, "el icono no carga en una ruta anidada")
+        ctx.check(
+            "radial-gradient" in anidada["fondo"] and "Space Grotesk" in anidada["fuente"],
+            "CSS o tipografías no cargan en una ruta anidada",
+        )
+        ctx.check(anidada["scrollW"] <= anidada["innerW"] + 1, "desborde horizontal en ruta anidada")
+        ctx.check(
+            any(p.startswith("/monarca/no/existe/mas") and c == 404 for _, p, c in servidor.registro),
+            "la ruta anidada debe responder HTTP 404",
+        )
+        fallos = [r for r in servidor.registro if r[2] >= 400 and "/no/existe/mas" not in r[1]]
+        ctx.igual(fallos, [], "recursos con error en ruta anidada")
+
+        # Móvil 500 px y 320 px en marco: sin desborde y objetivos táctiles ≥44 px.
+        ctx.c.ventana(500, 930)
+        ctx.c.navegar(base + "no-existe-x")
+        ctx.wait_js("document.readyState === 'complete'")
+        ctx.check(
+            ctx.js("return document.documentElement.scrollWidth <= window.innerWidth + 1"),
+            "desborde horizontal en la 404 a 500 px",
+        )
+        minimos = ctx.js("""
+          const malos = [];
+          document.querySelectorAll('a[href], button').forEach(function (el) {
+            const r = el.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44)) {
+              malos.push((el.textContent || '').trim().slice(0, 30));
+            }
+          });
+          return malos;
+        """)
+        ctx.igual(minimos, [], "objetivos táctiles menores de 44 px en la 404")
+        marco = ctx.js_async("""
+          const done = arguments[arguments.length - 1];
+          const previo = document.getElementById('__marco_404');
+          if (previo) previo.remove();
+          const f = document.createElement('iframe');
+          f.id = '__marco_404';
+          f.style.cssText = 'width:320px;height:800px;border:0;position:absolute;left:-9999px;top:0';
+          f.src = arguments[0];
+          f.onload = function () {
+            try {
+              const d = f.contentDocument;
+              const w = Math.max(d.documentElement.scrollWidth, d.body ? d.body.scrollWidth : 0);
+              done({ w: w, c: f.clientWidth, ok: w <= f.clientWidth + 1 });
+            } catch (e) { done({ error: String(e) }); }
+          };
+          document.body.appendChild(f);
+        """, base + "no-existe-x")
+        ctx.check(not marco.get("error") and marco.get("ok"), f"desborde horizontal en la 404 a 320 px: {marco}")
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
+        ctx.c.ventana(1280, 806)
 
 
 # ---------------------------------------------------------------------------

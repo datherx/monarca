@@ -1,16 +1,16 @@
 # MONARCA — Pruebas y evidencia
 
-Ejecución real del **20-dic-2026** en el host de desarrollo (Arch Linux, 12 núcleos, 7.4 GiB de RAM; Node `v26.15.1`, Firefox `162.0.1`, Python `3.14.10`). Sin dependencias externas ni instalaciones adicionales.
+Ejecución real del **1-ene-2027** en el host de desarrollo (Arch Linux, 12 núcleos, 7.4 GiB de RAM; Node `v26.15.1`, Firefox `162.0.1`, Python `3.14.10`). Sin dependencias externas ni instalaciones adicionales. La cifra base del 20-dic-2026 era 52/52 Node y 11/11 navegador; el 1-ene-2027 se añadió la página 404 propia y su cobertura (53/53 y 12/12).
 
 ## Resultados
 
 | Suite | Comando | Resultado |
 |---|---|---|
-| Node (módulos, contrato, auditoría estática) | `node --test pruebas/node/*.test.js` | **52/52 OK** (0 fallos) |
-| Navegador real (Firefox headless vía Marionette) | `python3 pruebas/navegador/ejecutar.py` | **11/11 OK** en 34.6 s |
-| Auditoría estática (incluida en la suite Node) | `node --test pruebas/node/estatica.test.js` | **9/9 OK** |
+| Node (módulos, contrato, auditoría estática) | `node --test pruebas/node/*.test.js` | **53/53 OK** (0 fallos) |
+| Navegador real (Firefox headless vía Marionette) | `python3 pruebas/navegador/ejecutar.py` | **12/12 OK** en 29.3 s |
+| Auditoría estática (incluida en la suite Node) | `node --test pruebas/node/estatica.test.js` | **10/10 OK** |
 
-## Suite Node (52 pruebas)
+## Suite Node (53 pruebas)
 
 Archivos en `pruebas/node/`:
 
@@ -20,11 +20,11 @@ Archivos en `pruebas/node/`:
 - `fisica.test.js` — estado inicial posado en F1, despegue con inmunidad, planeo con gravedad limitada, aleteo sostenido con techo y velocidad máxima, entrada/salida de térmica con eventos, posado en flor y en suelo solo al descender, llegada al cruzar la longitud, pasos inválidos que no alteran el estado, `simular` equivalente a pasos manuales.
 - `particulas.test.js` — pool fijo de 220, configuración normal/reducida/densidad, límites y estabilidad tras 300 pasos, estallidos que nunca exceden la capacidad, caducidad de destellos y reinicio de ambiente.
 - `audio.test.js` — sin `AudioContext` la obra sigue en silencio sin lanzar errores; un `AudioContext` que falla se degrada sin excepción.
-- `estatica.test.js` — HTML `lang="es-MX"`, metadatos, sin scripts inline ni manejadores `on*`; recursos HTML/CSS locales y existentes; JS sin red, rastreo, `eval`, `new Function`, `import()` ni `require()`; `localStorage` solo en `almacenamiento.js`; botones tipados y con nombre accesible; ids únicos; referencias ARIA y `for` existentes; licencia GPL y fuentes OFL/WOFF2 válidas; contraste de la paleta; sin `package.json` ni `node_modules`.
+- `estatica.test.js` — HTML de `index.html` y `404.html`: `lang="es-MX"`, metadatos, sin scripts inline ni manejadores `on*`; recursos HTML/CSS locales y existentes; la 404 con un solo `main`/`h1`, sin canonical, `noindex`, solo rutas `/monarca/...` o enlaces a las tres URLs del ecosistema, alt en imágenes y estilos propios en la hoja compartida; JS sin red, rastreo, `eval`, `new Function`, `import()` ni `require()`; `localStorage` solo en `almacenamiento.js`; botones tipados y con nombre accesible; ids únicos; referencias ARIA y `for` existentes; licencia GPL y fuentes OFL/WOFF2 válidas; contraste de la paleta; sin `package.json` ni `node_modules`.
 
 La suite usa `node:test` y `assert/strict`. La carga se hace con `pruebas/apoyo/cargar.js` sobre `globalThis`.
 
-## Suite de navegador (11 pruebas)
+## Suite de navegador (12 pruebas)
 
 Comando: `python3 pruebas/navegador/ejecutar.py`. El cliente (`marioneta.py`) abre Firefox headless con un perfil temporal, prefs de privacidad/descargas y `security.fileuri.strict_origin_policy=false`; se conecta por TCP al protocolo Marionette sin geckodriver. La app se sirve desde una copia temporal de `index.html` con un script inline de captura de errores (`window.__erroresPrueba`); `js/`, `css/` y `assets/` se enlazan simbólicamente. Cada prueba falla si queda cualquier error de página, recurso o `console.error`.
 
@@ -41,6 +41,7 @@ Comando: `python3 pruebas/navegador/ejecutar.py`. El cliente (`marioneta.py`) ab
 | 9 | accesibilidad | Objetivos ≥44 px en portada, ajustes, jardín, créditos, HUD y pausa; `role="dialog"`, `aria-modal`, `aria-labelledby`; `aria-live`; `.sr-only`; foco por teclado; repetición en ventana de 500×930 exterior (500×844 interior) sin desbordamiento horizontal. |
 | 10 | movimiento reducido por URL | `?pruebas=1&reducir=1`: clase activa, partículas 90/10/10, llegada en 2.6 s, duración de animación de modal ≤0.05 s. |
 | 11 | rendimiento y redimensionado | 23 flores, 8 térmicas, capacidad 220, canvas dentro de 2.4 M de píxeles, métricas finitas, 4 s simulados en menos de 2 s reales, avance y ascenso, sin errores; redimensionar a 900×700 actualiza el canvas y mantiene el estado. |
+| 12 | 404 | Servidor HTTP local que sirve el repo bajo `/monarca/` e imita GitHub Pages (cuerpo de `404.html` con HTTP 404): título, `lang`, `main`/`h1` únicos, `noindex`, icono y fuentes locales, fondo y tipografía de `monarca.css`, enlaces al ecosistema y a `/monarca/`, ruta anidada con query y ancla conservados, 0 recursos con error, objetivos ≥44 px y sin desborde a 500 px y 320 px en marco. |
 
 ### Muestra de rendimiento (Firefox headless, software)
 
@@ -72,10 +73,10 @@ Capturas reales en `/tmp/opencode/capturas/` (temporales, no forman parte de la 
 ```sh
 cd ~/Proyectos/datherx/monarca
 
-# Suite completa de Node (52 pruebas, ~0.1 s)
+# Suite completa de Node (53 pruebas, ~0.1 s)
 node --test pruebas/node/*.test.js
 
-# Suite de navegador completa (11 pruebas, ~35 s)
+# Suite de navegador completa (12 pruebas, ~30 s)
 python3 pruebas/navegador/ejecutar.py
 
 # Solo una prueba de navegador

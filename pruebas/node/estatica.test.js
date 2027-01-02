@@ -13,6 +13,7 @@ const path = require('node:path');
 const { RAIZ, cargar, leer } = require('../apoyo/cargar');
 
 const html = leer('index.html');
+const html404 = leer('404.html');
 const css = leer('css/monarca.css');
 const licencia = leer('LICENSE');
 const M = cargar('nucleo', 'config');
@@ -68,6 +69,53 @@ test('estática: recursos locales existen y solo se enlaza al ecosistema DatherX
     'js/santuario.js', 'js/audio.js', 'js/interfaz.js', 'js/juego.js'
   ]);
   assert.doesNotMatch(html, /type\s*=\s*"module"/);
+});
+
+test('estática: 404 propia de MONARCA, accesible y solo con recursos locales', () => {
+  assert.match(html404, /^<!DOCTYPE html>/i);
+  assert.match(html404, /<html lang="es-MX" class="pagina-error">/);
+  assert.match(html404, /<meta charset="utf-8">/);
+  assert.match(html404, /<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">/);
+  assert.match(html404, /<meta name="color-scheme" content="dark">/);
+  assert.match(html404, /<title>Página no encontrada — MONARCA<\/title>/);
+  assert.match(html404, /<meta name="robots" content="noindex">/);
+  assert.match(html404, /<main\b[^>]*id="contenido"/);
+  assert.match(html404, /<h1 id="error-titulo">/);
+  assert.match(html404, /A DATHERX ORIGINAL EXPERIENCE/);
+  assert.match(html404, /GPL-3\.0-or-later/);
+  assert.doesNotMatch(html404, /<script\b/i, 'la 404 no necesita JavaScript');
+  assert.doesNotMatch(html404, /\son[a-z]+\s*=\s*"/i, 'sin manejadores de eventos inline');
+  assert.doesNotMatch(html404, /\starget\s*=\s*"_blank"/i);
+  assert.doesNotMatch(html404, /<link\b[^>]*rel="canonical"/i, 'una 404 no lleva canonical');
+  assert.equal((html404.match(/<h1\b/g) || []).length, 1, 'la 404 debe tener un solo h1');
+  assert.equal((html404.match(/<main\b/g) || []).length, 1, 'la 404 debe tener un solo main');
+  const ids = [...html404.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(ids).size, ids.length, 'ids duplicados en 404.html');
+  for (const img of html404.matchAll(/<img\b[^>]*>/g)) {
+    assert.match(img[0], /\balt="/, `imagen sin alt en 404: ${img[0]}`);
+  }
+  const ecosistema = [
+    'https://datherx.github.io/',
+    'https://datherx.github.io/datherx/',
+    'https://datherx.github.io/datherx/academia/'
+  ];
+  const refs = [...html404.matchAll(/\b(src|href)\s*=\s*"([^"]+)"/g)].map(m => ({ attr: m[1], ref: m[2] }));
+  assert.ok(refs.length > 0);
+  for (const { attr, ref } of refs) {
+    if (attr === 'href' && ecosistema.includes(ref)) continue;
+    assert.match(ref, /^\/monarca\//, `la 404 debe usar rutas absolutas bajo /monarca/: ${ref}`);
+    const rel = ref === '/monarca/' ? 'index.html' : ref.slice('/monarca/'.length);
+    const destino = path.join(RAIZ, rel);
+    assert.ok(fs.existsSync(destino), `recurso inexistente en la 404: ${ref}`);
+    assert.doesNotMatch(ref, /^(?:[a-z]+:)?\/\//i, `recurso externo no permitido en la 404: ${ref}`);
+  }
+  for (const url of ecosistema) {
+    assert.ok(refs.some(r => r.attr === 'href' && r.ref === url), `la 404 debe enlazar al ecosistema: ${url}`);
+  }
+  // Los estilos de la 404 viven en la hoja compartida, sin recursos remotos.
+  assert.match(css, /body\.pagina-error\b/);
+  assert.match(css, /\.error-404-codigo\b/);
+  assert.match(css, /\.error-404-acciones\b/);
 });
 
 test('estática: CSS sin recursos externos y con fuentes locales existentes', () => {
